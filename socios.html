@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comunidad · oportunidadeslife</title>
+  <meta name="description" content="Comunidad oportunidadeslife: encuentra socios para tu idea o únete a un proyecto de otros estudiantes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Onest:wght@400..800&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tema-azul.css">
+  <link rel="stylesheet" href="css/socios.css">
+</head>
+<body data-layout="app" data-section="socios">
+  <div class="shell">
+    <main id="main">
+      <section class="app-hero app-hero--flat so-hero" aria-labelledby="so-titulo">
+        <div class="app-hero__text">
+          <h1 class="app-hero__title" id="so-titulo">Encuentra socios para tu idea</h1>
+          <p class="app-hero__lead">¿Tienes una idea y te falta quien programe? ¿Sabes hacer algo y buscas un proyecto? Aquí os encontráis.</p>
+          <div class="so-hero__btns">
+            <button class="btn btn--primary" type="button" id="so-publicar">Publicar anuncio <span data-i="arrow-right"></span></button>
+            <a class="btn btn--ghost" href="#so-perfiles" id="so-ver-perfiles">Ver perfiles</a>
+          </div>
+        </div>
+        <div class="so-hero__art" id="so-art"></div>
+      </section>
+
+      <div class="so-body">
+        <section class="so-main" aria-labelledby="so-anuncios">
+          <div class="so-head">
+            <div>
+              <h2 id="so-anuncios">Anuncios de la comunidad</h2>
+              <p class="muted">Gente de tu campus y de otros con ganas de montar algo.</p>
+            </div>
+          </div>
+
+          <div class="so-switch" role="group" aria-label="Tipo de anuncio" id="so-tipo">
+            <button type="button" data-tipo="busco-socio" aria-pressed="false">Busco socio</button>
+            <button type="button" data-tipo="me-uno" aria-pressed="false">Me uno<span class="so-switch__largo"> a un proyecto</span></button>
+            <button type="button" data-tipo="" aria-pressed="true">Todos</button>
+          </div>
+
+          <div class="so-filters">
+            <div class="so-filter"><span class="so-filter__label" id="so-l-fase">Fase</span><div class="chips--scroll" id="so-fase" aria-labelledby="so-l-fase"></div></div>
+            <div class="so-filter"><span class="so-filter__label" id="so-l-busca">Lo que buscan</span><div class="chips--scroll" id="so-busca" aria-labelledby="so-l-busca"></div></div>
+            <label class="check so-remoto"><input type="checkbox" id="so-remoto"> Solo remoto</label>
+          </div>
+
+          <p class="result-count" id="so-count" role="status"></p>
+          <ul class="so-list" id="so-lista"></ul>
+        </section>
+
+        <aside class="so-side" aria-label="Perfiles y ayuda">
+          <section class="card so-perfiles" id="so-perfiles" aria-labelledby="so-pt">
+            <h2 id="so-pt">Perfiles que buscan proyecto</h2>
+            <ul class="so-plist" id="so-plist"></ul>
+          </section>
+          <section class="card so-how" aria-labelledby="so-ht">
+            <h2 id="so-ht">Cómo funciona</h2>
+            <ol class="steps so-steps">
+              <li class="steps__item"><span class="steps__title">Publica tu anuncio</span><p>Cuenta tu idea, en qué fase está y qué perfil te falta.</p></li>
+              <li class="steps__item"><span class="steps__title">Encuentra a alguien</span><p>Filtra por fase y habilidades, o mira los perfiles disponibles.</p></li>
+              <li class="steps__item"><span class="steps__title">Hablad y empezad</span><p>Escribe un mensaje, quedad para un café y probad con algo pequeño.</p></li>
+            </ol>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <script src="js/config.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="img/fotos.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/iconos-color.js" defer></script>
+  <script src="js/logos-empresas.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/textos/socios.js" defer></script>
+  <script src="js/pie.js" defer></script>
+  <script src="js/idiomas.js" defer></script>
+  <script src="js/socios.js" defer></script>
+  <script src="js/brillo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+/* Bloques de final de página (js/pie.js) y página legal */
+.pie-extra { display: grid; gap: 12px; padding: 12px; grid-column: 1 / -1; min-width: 0; }
+.pie-lamina { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; padding: 32px 20px; background: #ECEDF1; }
+.pie-extra h2 { font-size: clamp(1.25rem, 1rem + 1.4vw, 2.2rem); text-transform: uppercase; margin: 0 0 20px; overflow-wrap: anywhere; }
+.pie-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.pie-pasos li { background: #fff; border-radius: var(--r-lg); padding: 20px; }
+.pie-pasos h3 { margin: 10px 0 4px; font-size: var(--fs-lg); }
+.pie-pasos p { margin: 0; color: var(--text-2); }
+.pie-num { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--primary); color: #fff; font-weight: 800; }
+.pie-preguntas { padding: 24px 20px; }
+.pie-preguntas details { border-bottom: 1px solid var(--border); }
+.pie-preguntas summary { min-height: 52px; display: list-item; padding: 15px 0; font-weight: 700; cursor: pointer; }
+.pie-preguntas summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pie-preguntas details p { margin: 0 0 16px; color: var(--text-2); }
+.pie-cierre { background: var(--primary); text-align: center; }
+.pie-extra .pie-cierre h2 { color: #fff; }
+.pie-botones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.pie-botones .btn { white-space: normal; line-height: 1.25; padding-block: 10px; }
+.pie-legal { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.pie-legal a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.legal { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
+.legal section { scroll-margin-top: 90px; margin-top: 32px; }
+.legal h2 { font-size: var(--fs-xl); }
+@media (min-width: 900px) {
+  .pie-lamina { padding: 56px 48px; }
+  .pie-preguntas { padding: 40px 48px; }
+  .pie-pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Pie en azul cobalto. El logo va sobre blanco para que se lea */
+.site-footer.site-footer { background: #1035B4; color: #fff; margin: 0; grid-column: 1 / -1; }
+.site-footer .site-footer__inner a, .site-footer .site-footer__title, .site-footer .site-footer__brand p, .site-footer .site-footer__legal p, .site-footer .site-footer__creadores { color: #fff; }
+.site-footer .site-footer__inner a:hover { color: #F5C542; }
+.site-footer .site-footer__brand .brand { background: #fff; border-radius: 16px; padding: 8px 14px; }
+.site-footer .site-footer__brand a.brand .brand__name { color: #1035B4; }
+.site-footer .site-footer__brand a.brand:hover { color: #1035B4; text-decoration: none; }
+.site-footer .site-footer__legal { border-top-color: rgba(255,255,255,.35); }
+.site-footer .btn { background: transparent; border-color: #fff; color: #fff; }
+.site-footer a:focus-visible, .site-footer .btn:focus-visible { outline: 3px solid #F5C542; outline-offset: 2px; }
+
+/* Todo el final en azul, sin franjas blancas. Las tarjetas de los pasos siguen claras para leer bien */
+.pie-extra { background: #1035B4; color: #fff; gap: 0; margin: 0; }
+.pie-extra .pie-lamina { background: transparent; border-radius: 0; }
+.pie-extra h2 { color: #fff; }
+.pie-preguntas details { border-bottom-color: rgba(255,255,255,.35); }
+.pie-preguntas summary { color: #fff; }
+.pie-preguntas details p { color: #fff; }
+.pie-extra summary:focus-visible, .pie-extra a:focus-visible { outline: 3px solid #F5C542; outline-offset: 2px; }
+
+/* Contenido del final: accesos, destinos y consejos */
+.pie-rejilla { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pie-rejilla li { min-width: 0; overflow-wrap: anywhere; }
+.pie-rejilla h3 { margin: 10px 0 4px; font-size: var(--fs-md); }
+.pie-rejilla p { margin: 0; font-size: var(--fs-sm); color: var(--text-2); }
+.pie-ir a, .pie-consejos li { display: block; height: 100%; background: #fff; border-radius: var(--r-lg); padding: 18px; color: var(--text); text-decoration: none; }
+.pie-ir a:hover h3 { text-decoration: underline; }
+.pie-ir img { filter: hue-rotate(-34deg) saturate(1.15); }
+.pie-destinos a { position: relative; display: block; border-radius: var(--r-lg); overflow: hidden; }
+.pie-destinos img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.pie-destinos span { position: absolute; left: 10px; bottom: 10px; padding: 6px 12px; border-radius: 999px; background: #fff; color: #1035B4; font-weight: 700; font-size: var(--fs-sm); }
+.pie-consejos { grid-template-columns: minmax(0, 1fr); }
+.pie-consejos h3 { margin-top: 0; }
+@media (min-width: 900px) {
+  .pie-ir { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pie-destinos, .pie-consejos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.pie-extra .pie-lamina, .pie-extra .pie-preguntas { padding-block: 24px; }
+@media (min-width: 900px) { .pie-extra .pie-lamina, .pie-extra .pie-preguntas { padding-block: 32px; } }

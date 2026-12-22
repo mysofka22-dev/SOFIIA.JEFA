@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>oportunidadeslife · Conecta. Aprende. Trabaja.</title>
+  <meta name="description" content="La plataforma todo en uno para estudiantes: prácticas, trabajos freelance, socios para tu idea y experiencias internacionales.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Onest:wght@400..800&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="css/tema-azul.css">
+  <link rel="stylesheet" href="css/portada-nueva.css">
+</head>
+<body data-layout="landing" data-section="home">
+  <div class="shell">
+    <main id="main">
+      <section class="lamina inicio" aria-labelledby="h-titulo" data-malla="derecha">
+        <div class="inicio__texto">
+          <h1 id="h-titulo" aria-label="Conecta. Aprende. Trabaja."><span aria-hidden="true"><span class="linea">Conecta</span><span class="linea"><span class="inicial">A</span>prende</span><span class="linea">Trabaja</span></span></h1>
+          <p class="inicio__lead">La plataforma todo en uno para estudiantes: prácticas, trabajos freelance y mucho más.</p>
+          <a class="btn btn--primary btn--pill" href="perfil.html">Crear cuenta gratis <span data-i="arrow-right"></span></a>
+          <p class="inicio__nota" id="hero-note"></p>
+        </div>
+        <div class="escena escena--inicio" id="escena-inicio" aria-hidden="true"><img class="escena__plan-b" src="img/ilustraciones/hero-birrete.png" alt=""></div>
+        <span class="destello d1"></span><span class="destello d2"></span>
+      </section>
+
+      <section class="lamina lamina--azul indice" aria-labelledby="h-indice">
+        <h2 id="h-indice">Qué hay dentro</h2>
+        <div class="indice__foto"><img src="img/fotos/hero-2.jpg" alt="Tres jóvenes charlando y trabajando con portátiles en una mesa de madera"></div>
+        <ul class="tiles" id="home-tiles"></ul>
+        <span class="destello d1"></span>
+      </section>
+
+      <section class="lamina paises" id="paises" aria-labelledby="h-paises" data-malla="derecha">
+        <h2 id="h-paises">Encuentra tu país</h2>
+        <p>Elige qué buscas y en qué país de Europa. Son ofertas de ejemplo.</p>
+        <div class="fichas" id="pa-tipos" role="group" aria-label="Qué buscas"></div>
+        <input class="paises__buscar" id="pa-buscar" type="search" placeholder="Buscar un país" aria-label="Buscar un país" autocomplete="off">
+        <div class="fichas paises__lista" id="pa-lista" role="group" aria-label="Países de Europa"></div>
+        <p class="paises__total" id="pa-total" aria-live="polite"></p>
+        <div class="cards paises__ofertas" id="pa-ofertas"></div>
+        <a class="link-arrow" href="internacional.html">Ver todas las ofertas <span data-i="arrow-right"></span></a>
+      </section>
+
+      <section class="lamina hola" aria-labelledby="h-futuro" data-malla="derecha">
+        <div class="hola__foto"><div id="home-blob"></div><span class="destello"></span></div>
+        <div>
+          <h2 id="h-futuro">Tu futuro empieza aquí</h2>
+          <p>Descubre oportunidades, desarrolla tus habilidades y da el siguiente paso en tu carrera.</p>
+          <a class="btn btn--primary btn--pill" href="practicas.html">Explorar oportunidades <span data-i="arrow-right"></span></a>
+        </div>
+      </section>
+
+      <section class="lamina lamina--blanca" aria-labelledby="h-prac">
+        <div class="lamina__cab"><h2 id="h-prac">Prácticas destacadas</h2><a class="link-arrow" href="practicas.html">Ver todas <span data-i="arrow-right"></span></a></div>
+        <div class="list" id="home-jobs"></div>
+      </section>
+
+      <section class="lamina" aria-labelledby="h-free" data-malla="izquierda">
+        <div class="lamina__cab"><h2 id="h-free">Proyectos freelance</h2><a class="link-arrow" href="freelance.html">Ver todos <span data-i="arrow-right"></span></a></div>
+        <div class="cards cards--3" id="home-gigs"></div>
+      </section>
+
+      <section class="lamina lamina--blanca" aria-labelledby="h-soc">
+        <div class="lamina__cab"><h2 id="h-soc">Busca socio para tu idea</h2><a class="link-arrow" href="socios.html">Ver todos <span data-i="arrow-right"></span></a></div>
+        <div class="cards cards--3" id="home-socios"></div>
+      </section>
+
+      <section class="lamina lamina--azul" aria-labelledby="h-int">
+        <div class="mundo__alto">
+          <div class="mundo__texto">
+            <h2 id="h-int">Vive una experiencia fuera</h2>
+            <p>Erasmus, prácticas, becas e intercambios. Los puntos blancos marcan ciudades con ofertas de ejemplo.</p>
+            <a class="btn btn--white btn--pill" href="internacional.html">Ver destinos <span data-i="arrow-right"></span></a>
+          </div>
+          <div class="escena escena--globo" id="escena-globo" aria-hidden="true"></div>
+        </div>
+        <div class="cards cards--3" id="home-int"></div>
+      </section>
+
+      <section class="lamina b2b" aria-labelledby="h-emp">
+        <div>
+          <h2 id="h-emp">Para empresas y universidades</h2>
+          <p>Publica ofertas de prácticas, encuentra talento joven y colabora con los campus. Sin intermediarios y sin letra pequeña.</p>
+          <ul class="list-check">
+            <li><span data-i="check"></span> Publica una oferta en pocos minutos</li>
+            <li><span data-i="check"></span> Llega a estudiantes de toda Europa</li>
+            <li><span data-i="check"></span> Convenios y programas con universidades</li>
+          </ul>
+          <a class="btn btn--primary btn--pill" href="empresas.html">Conocer más <span data-i="arrow-right"></span></a>
+        </div>
+        <div class="b2b__foto" id="home-b2b-photo"></div>
+      </section>
+
+      <section class="lamina lamina--azul cierre" aria-labelledby="h-promo" data-malla="derecha">
+        <h2 id="h-promo">Crea tu perfil en 2 minutos</h2>
+        <p>Cuéntanos qué estudias y qué buscas. El resto lo vas viendo tú, a tu ritmo.</p>
+        <a class="btn btn--white btn--pill" href="perfil.html">Crear cuenta gratis <span data-i="arrow-right"></span></a>
+        <span class="destello d1"></span>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/europa.js" defer></script>
+  <script src="img/fotos.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/iconos-color.js" defer></script>
+  <script src="js/logos-empresas.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/index.js" defer></script>
+  <script src="js/pie.js" defer></script>
+  <script src="js/idiomas.js" defer></script>
+  <script src="js/paises.js" defer></script>
+  <script src="js/brillo.js" defer></script>
+  <script src="js/lib/three.min.js" defer></script>
+  <script src="js/globo-puntos.js" defer></script>
+  <script src="js/portada-3d.js" defer></script>
+</body>
+</html>

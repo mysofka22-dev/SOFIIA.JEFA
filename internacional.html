@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Internacional · oportunidadeslife</title>
+  <meta name="description" content="Erasmus, becas, intercambios, prácticas fuera y competiciones, con sus plazos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Onest:wght@400..800&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tema-azul.css">
+  <link rel="stylesheet" href="css/internacional.css">
+</head>
+<body data-layout="app" data-section="internacional">
+  <div class="shell">
+    <main id="main" class="in-main">
+      <section class="app-hero in-hero" aria-labelledby="in-titulo">
+        <div class="app-hero__text">
+          <h1 class="app-hero__title" id="in-titulo">Oportunidades internacionales</h1>
+          <p class="app-hero__lead">Erasmus, becas, intercambios, prácticas fuera y competiciones. Todo en un sitio, con sus plazos.</p>
+          <a class="btn btn--primary btn--pill" href="#in-listado">Ver oportunidades <span data-i="arrow-right"></span></a>
+        </div>
+        <div class="in-collage" id="in-collage"></div>
+        <span class="destello in-destello" aria-hidden="true"></span>
+      </section>
+
+      <section class="in-body" id="in-listado" aria-label="Listado de oportunidades">
+        <div id="in-chips" aria-label="Tipo de oportunidad" class="chips--scroll"></div>
+        <div class="in-toolbar">
+          <label class="in-toolbar__f"><span class="visually-hidden">País</span>
+            <select class="field__input field__input--sm" id="in-pais"><option value="">Todos los países</option></select></label>
+          <label class="in-toolbar__f"><span class="visually-hidden">Ordenar</span>
+            <select class="field__input field__input--sm" id="in-orden"><option value="plazo">Plazo más cercano</option><option value="titulo">Título (A a Z)</option></select></label>
+          <button class="chip" type="button" id="in-guardadas" aria-pressed="false">Guardadas (0)</button>
+          <p class="muted in-toolbar__n" id="in-n" role="status"></p>
+        </div>
+        <ul class="cards cards--3" id="in-lista"></ul>
+        <p style="text-align:center;margin:24px 0 0"><button class="btn btn--outline" type="button" id="in-mas" hidden>Ver más oportunidades</button></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/europa.js" defer></script>
+  <script src="img/fotos.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/iconos-color.js" defer></script>
+  <script src="js/logos-empresas.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/textos/internacional.js" defer></script>
+  <script src="js/pie.js" defer></script>
+  <script src="js/idiomas.js" defer></script>
+  <script src="js/internacional.js" defer></script>
+  <script src="js/brillo.js" defer></script>
+</body>
+</html>

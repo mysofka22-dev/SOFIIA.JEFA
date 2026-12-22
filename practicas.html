@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prácticas profesionales · oportunidadeslife</title>
+  <meta name="description" content="Encuentra la práctica perfecta para ti: filtra por tipo, país y sector, guarda las que te gusten y solicítalas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Onest:wght@400..800&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tema-azul.css">
+  <link rel="stylesheet" href="css/practicas.css">
+</head>
+<body data-layout="app" data-section="practicas">
+  <div class="shell">
+    <main id="main">
+      <header class="app-hero pr-hero" data-malla="derecha">
+        <div class="app-hero__text">
+          <h1 class="app-hero__title" id="pr-titulo">Prácticas profesionales</h1>
+          <p class="app-hero__lead">Encuentra la práctica perfecta para ti</p>
+        </div>
+        <div class="pr-hero__foto"><img src="img/fotos/practicas-1.jpg" alt="Equipo joven trabajando con portátiles alrededor de una mesa en un espacio de coworking"><span class="destello"></span></div>
+      </header>
+      <div class="split">
+        <div class="pr-toggle"><button class="btn btn--ghost" type="button" id="pr-toggle"></button></div>
+        <aside class="filters" id="pr-filtros" aria-label="Filtros">
+          <h2>Filtros</h2>
+          <fieldset class="filters__group"><legend>Tipo de oportunidad</legend>
+            <label class="check"><input type="checkbox" name="tipo" value="todas" checked> Prácticas</label>
+            <label class="check"><input type="checkbox" name="tipo" value="remoto"> Trabajo remoto</label>
+            <label class="check"><input type="checkbox" name="tipo" value="presencial"> Trabajo presencial</label>
+            <label class="check"><input type="checkbox" name="tipo" value="hibrido"> Híbrido</label>
+          </fieldset>
+          <div class="field"><label class="filters__label" for="pr-pais">País</label><select class="field__input" id="pr-pais"></select></div>
+          <div class="field"><label class="filters__label" for="pr-sector">Sector</label><select class="field__input" id="pr-sector"></select></div>
+          <fieldset class="filters__group"><legend>Extras</legend>
+            <label class="check"><input type="checkbox" id="pr-rem"> Solo remuneradas</label>
+          </fieldset>
+          <div class="field"><label class="filters__label" for="pr-dur">Duración</label>
+            <select class="field__input" id="pr-dur">
+              <option value="">Cualquiera</option>
+              <option value="0-3">Hasta 3 meses</option>
+              <option value="4-6">De 4 a 6 meses</option>
+              <option value="7-99">Más de 6 meses</option>
+            </select>
+          </div>
+          <button class="btn btn--primary btn--block" type="button" id="pr-aplicar">Aplicar filtros</button>
+          <button class="btn btn--ghost btn--block pr-reset" type="button" id="pr-reset-lateral">Borrar filtros</button>
+        </aside>
+        <section class="list-area" aria-labelledby="pr-titulo">
+          <div class="list-head">
+            <p class="result-count" id="pr-count" role="status" aria-live="polite"></p>
+            <div class="pr-sort">
+              <label class="visually-hidden" for="pr-orden">Ordenar por</label>
+              <select class="field__input field__input--sm" id="pr-orden">
+                <option value="recientes">Más recientes</option>
+                <option value="plazo">Plazo más cercano</option>
+                <option value="ayuda">Mejor remuneradas</option>
+              </select>
+            </div>
+          </div>
+          <form class="searchbar pr-search" role="search" id="pr-form" aria-label="Buscar prácticas">
+            <span data-i="search" data-i-class="searchbar__icon"></span>
+            <label class="visually-hidden" for="pr-q">Buscar</label>
+            <input class="searchbar__input" id="pr-q" type="search" placeholder="Puesto o empresa…" autocomplete="off">
+          </form>
+          <div class="pr-bar">
+            <div class="pr-chips">
+              <button class="chip" type="button" id="pr-chip-todas" aria-pressed="true">Todas</button>
+              <button class="chip" type="button" id="pr-chip-guardadas" aria-pressed="false">Guardadas (0)</button>
+            </div>
+          </div>
+          <ul class="list" id="pr-lista"></ul>
+          <div class="empty" id="pr-vacio" role="status" hidden></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/europa.js" defer></script>
+  <script src="img/fotos.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/iconos-color.js" defer></script>
+  <script src="js/logos-empresas.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/textos/practicas.js" defer></script>
+  <script src="js/pie.js" defer></script>
+  <script src="js/idiomas.js" defer></script>
+  <script src="js/practicas.js" defer></script>
+  <script src="js/brillo.js" defer></script>
+</body>
+</html>

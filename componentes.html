@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Plantilla de <head> para todas las páginas: copia este bloque y cambia el título y la descripción. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componentes · oportunidadeslife</title>
+  <meta name="description" content="Muestra de los componentes de oportunidadeslife: botones, tarjetas, formularios, modales y más.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    /* Solo para esta página de muestra */
+    .demo-block { padding: 28px 20px; border-bottom: 1px solid var(--border); }
+    @media (min-width: 1024px) { .demo-block { padding: 32px 40px; } }
+    .demo-block > h2 { font-size: var(--fs-xl); margin-bottom: 16px; }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+    .swatch { width: 84px; font-size: 11px; color: var(--muted); }
+    .swatch i { display: block; height: 44px; border-radius: 10px; border: 1px solid var(--border-strong); margin-bottom: 4px; }
+    .demo-bar { max-width: 100%; }
+  </style>
+</head>
+<body data-layout="app" data-section="practicas">
+  <div class="shell">
+    <main id="main">
+      <section class="demo-block">
+        <h1 style="font-size:var(--fs-2xl)">Componentes de oportunidadeslife</h1>
+        <p class="measure">Página de referencia para quien programe las demás. Todo sale de <code>css/base.css</code>, <code>css/components.css</code>, <code>js/ui.js</code> y <code>js/layout.js</code>.</p>
+        <div class="swatches" id="swatches" aria-label="Paleta"></div>
+      </section>
+
+      <section class="demo-block" aria-labelledby="t-btn">
+        <h2 id="t-btn">Botones, enlaces, etiquetas y chips</h2>
+        <div class="row" style="margin-bottom:16px">
+          <button class="btn btn--primary" type="button">Registrarse</button>
+          <button class="btn btn--ghost" type="button">Iniciar sesión</button>
+          <button class="btn btn--outline" type="button">Apuntarme <span data-i="arrow-right"></span></button>
+          <button class="btn btn--primary btn--pill" type="button">Crear cuenta gratis <span data-i="arrow-right"></span></button>
+          <button class="btn btn--primary" type="button" disabled>Deshabilitado</button>
+          <button class="btn btn--danger" type="button">Borrar mis datos</button>
+          <span style="background:var(--accent-grad);padding:10px;border-radius:14px"><button class="btn btn--white btn--sm" type="button">Ver planes</button></span>
+        </div>
+        <div class="row" style="margin-bottom:16px">
+          <a class="link-arrow" href="#">Ver todos <span data-i="arrow-right"></span></a>
+          <ul class="tags"><li class="tag">Marketing</li><li class="tag">Remoto</li><li class="tag tag--solid">Tuyo</li></ul>
+          <button class="icon-btn" type="button" aria-label="Notificaciones" data-i-btn="bell"></button>
+          <button class="icon-btn" type="button" aria-pressed="false" aria-label="Guardar" data-guardar data-i-btn="bookmark"></button>
+        </div>
+        <div id="chips-uno" aria-label="Categoría"></div>
+        <p class="muted" id="chips-out" role="status" style="margin:8px 0 12px">Selección: Todos</p>
+        <div id="chips-multi" class="chips--scroll" aria-label="Intereses"></div>
+      </section>
+
+      <section class="demo-block" aria-labelledby="t-id">
+        <h2 id="t-id">Identidad: iconos, logos, avatares</h2>
+        <div class="row" id="demo-id" style="margin-bottom:16px"></div>
+        <div class="row" id="demo-icons"></div>
+      </section>
+
+      <section class="demo-block" aria-labelledby="t-list">
+        <h2 id="t-list">Filas de oferta, servicios y mosaicos</h2>
+        <div class="list" id="demo-jobs" style="margin-bottom:24px"></div>
+        <div class="cards cards--3" id="demo-gigs" style="margin-bottom:24px"></div>
+        <ul class="tiles" id="demo-tiles"></ul>
+      </section>
+
+      <section class="demo-block" aria-labelledby="t-hero">
+        <h2 id="t-hero">Banner, panel, progreso y promo</h2>
+        <div class="app-hero" id="demo-hero" style="margin-bottom:20px"></div>
+        <div class="panel-grid">
+          <div class="panel-main">
+            <div class="panel-card">
+              <div class="panel-card__head"><h3>Tus próximas oportunidades</h3><a class="link-arrow" href="#">Ver calendario <span data-i="arrow-right"></span></a></div>
+              <div class="row" style="flex-wrap:nowrap"><div class="date-box"><strong>25</strong><span>Dic</span></div><div><strong>Evento de ejemplo</strong><p class="muted" style="margin:0">Marcado como demostración</p></div></div>
+            </div>
+            <div class="panel-card"><div class="avatar-stack" id="demo-stack"></div></div>
+          </div>
+          <div class="panel-side">
+            <div class="panel-card">
+              <div class="progress" style="margin-bottom:14px"><div class="progress__head"><span>Completa tu perfil</span><span>80 %</span></div><div class="progress__track" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Perfil completado"><span class="progress__bar" style="--v:80%"></span></div></div>
+              <ul class="checklist"><li>Añade tu CV</li><li>Selecciona tus intereses</li><li data-done="false">Conecta con otros estudiantes</li></ul>
+            </div>
+            <div class="promo" id="demo-promo"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="demo-block" aria-labelledby="t-form">
+        <h2 id="t-form">Formularios, buscador y filtros</h2>
+        <form class="searchbar demo-bar" role="search" aria-label="Buscar" style="margin-bottom:20px" onsubmit="return false">
+          <span data-i="search" data-i-class="searchbar__icon"></span>
+          <label class="visually-hidden" for="q">Buscar</label>
+          <input class="searchbar__input" id="q" type="search" placeholder="Buscar prácticas, proyectos o empresas…" autocomplete="off">
+        </form>
+        <div class="split" style="border:1px solid var(--border);border-radius:var(--r-lg);margin-bottom:24px;background:var(--surface-soft)">
+          <div style="padding:16px 20px"><button class="btn btn--ghost" type="button" id="f-toggle"></button></div>
+          <aside class="filters" id="f-panel" aria-label="Filtros" style="grid-row:1">
+            <h2>Filtros</h2>
+            <fieldset class="filters__group"><legend>Tipo de oportunidad</legend>
+              <label class="check"><input type="checkbox" checked> Prácticas</label>
+              <label class="check"><input type="checkbox"> Trabajo remoto</label>
+              <label class="check"><input type="checkbox"> Trabajo presencial</label>
+            </fieldset>
+            <div class="field"><label class="field__label" for="f-pais">País</label><select class="field__input" id="f-pais"><option>Todos los países</option><option>España</option><option>Portugal</option></select></div>
+            <button class="btn btn--primary btn--block" type="button" id="f-aplicar">Aplicar filtros</button>
+          </aside>
+        </div>
+        <form id="demo-form" novalidate style="max-width:34rem">
+          <div class="field"><label class="field__label" for="d-nombre">Nombre completo <span class="field__req" aria-hidden="true">*</span></label><input class="field__input" id="d-nombre" name="nombre" required autocomplete="name"><p class="field__hint">Como quieres que te vean las empresas.</p></div>
+          <div class="field"><label class="field__label" for="d-mail">Correo <span class="field__req" aria-hidden="true">*</span></label><input class="field__input" id="d-mail" name="mail" type="email" required data-error="Escribe un correo válido, como nombre@ejemplo.com."></div>
+          <div class="field"><label class="field__label" for="d-msg">Mensaje <span class="field__opt">(opcional)</span></label><textarea class="field__input" id="d-msg" name="msg"></textarea></div>
+          <div class="field field--file"><label class="field__label" for="d-cv">CV</label><input class="field__input" id="d-cv" name="cv" type="file" accept=".pdf"><p class="field__hint">PDF. Solo se guarda su nombre en este navegador.</p></div>
+          <label class="check"><input type="checkbox" name="ok" required data-error="Acepta para continuar."> Acepto que es una demostración</label>
+          <div class="form-actions" style="margin-top:12px"><button class="btn btn--primary" type="submit">Validar formulario</button></div>
+        </form>
+      </section>
+
+      <section class="demo-block" aria-labelledby="t-ov">
+        <h2 id="t-ov">Modal, toast, pestañas, datos, pasos y vacío</h2>
+        <div class="row" style="margin-bottom:20px">
+          <button class="btn btn--primary" type="button" id="b-modal">Abrir modal</button>
+          <button class="btn btn--ghost" type="button" id="b-toast">Lanzar toast</button>
+          <button class="btn btn--ghost" type="button" id="b-toast-err">Toast de error</button>
+        </div>
+        <div id="demo-tabs" style="margin-bottom:20px">
+          <div class="tabs" role="tablist" aria-label="Perfil">
+            <button class="tabs__tab" role="tab" id="tab-e" aria-controls="p-e" aria-selected="true">Editar perfil</button>
+            <button class="tabs__tab" role="tab" id="tab-v" aria-controls="p-v" aria-selected="false">Vista pública</button>
+          </div>
+          <div class="tabs__panel" role="tabpanel" id="p-e" aria-labelledby="tab-e">Contenido de «Editar perfil».</div>
+          <div class="tabs__panel" role="tabpanel" id="p-v" aria-labelledby="tab-v" hidden>Contenido de «Vista pública».</div>
+        </div>
+        <dl class="facts"><div><dt>País</dt><dd>España</dd></div><div><dt>Duración</dt><dd>6 meses</dd></div><div><dt>Modalidad</dt><dd>Híbrido</dd></div></dl>
+        <ol class="steps" style="margin-bottom:24px">
+          <li class="steps__item"><span class="steps__title">Crea tu perfil</span><p>Con lo básico basta.</p></li>
+          <li class="steps__item"><span class="steps__title">Mira lo que hay</span><p>Filtra y guarda lo que te guste.</p></li>
+          <li class="steps__item"><span class="steps__title">Da el paso</span><p>Solicita, ofrece o escribe.</p></li>
+        </ol>
+        <div class="empty" role="status" id="demo-empty"></div>
+      </section>
+
+      <section class="demo-block" style="border-bottom:0" aria-labelledby="t-ph">
+        <h2 id="t-ph">Fotos y foto en mancha</h2>
+        <div class="feature-split" style="padding:0">
+          <div class="feature-split__text"><h2>Tu futuro empieza aquí</h2><p>Descubre oportunidades, desarrolla tus habilidades y da el siguiente paso en tu carrera.</p><a class="btn btn--primary btn--pill" href="#">Explorar oportunidades <span data-i="arrow-right"></span></a></div>
+          <div class="blob-photo" id="demo-blob"></div>
+        </div>
+        <div class="photo-strip" id="demo-strip" style="margin-top:24px"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="img/fotos.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/iconos-color.js" defer></script>
+  <script src="js/logos-empresas.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/componentes.js" defer></script>
+</body>
+</html>

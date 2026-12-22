@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi perfil · oportunidadeslife</title>
+  <meta name="description" content="Crea tu perfil de estudiante y mira cómo lo verán las empresas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Onest:wght@400..800&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tema-azul.css">
+  <link rel="stylesheet" href="css/perfil.css">
+</head>
+<body data-layout="app" data-section="perfil">
+  <div class="shell">
+    <main id="main" class="pf-main">
+      <header class="pf-head" data-brillo>
+        <span class="destello" aria-hidden="true"></span>
+        <div>
+          <h1 class="pf-head__title">Tu perfil</h1>
+          <p class="pf-head__lead">Rellénalo con calma: así te verán las empresas y otros estudiantes.</p>
+        </div>
+        <div class="pf-head__actions">
+          <button class="btn btn--ghost" type="button" id="pf-ejemplo">Cargar un perfil de ejemplo</button>
+          <button class="btn btn--ghost" type="button" id="pf-borrar">Borrar perfil</button>
+        </div>
+      </header>
+
+      <div class="pf-tabs" id="pf-tabs">
+        <div class="tabs pf-tablist" role="tablist" aria-label="Perfil">
+          <button class="tabs__tab" role="tab" id="tab-editar" aria-controls="pf-editar" aria-selected="true" type="button">Editar</button>
+          <button class="tabs__tab" role="tab" id="tab-publica" aria-controls="pf-publica" aria-selected="false" type="button">Vista pública</button>
+        </div>
+        <div class="pf-grid">
+          <div class="tabs__panel" role="tabpanel" id="pf-editar" aria-labelledby="tab-editar">
+            <form id="pf-form" novalidate></form>
+          </div>
+          <div class="tabs__panel pf-side" role="tabpanel" id="pf-publica" aria-labelledby="tab-publica">
+            <div id="pf-preview"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/europa.js" defer></script>
+  <script src="img/fotos.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/iconos-color.js" defer></script>
+  <script src="js/logos-empresas.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/textos/perfil.js" defer></script>
+  <script src="js/pie.js" defer></script>
+  <script src="js/idiomas.js" defer></script>
+  <script src="js/perfil.js" defer></script>
+  <script src="js/brillo.js" defer></script>
+</body>
+</html>

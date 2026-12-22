@@ -1,0 +1,66 @@
+# Iconos
+
+Lucide (https://lucide.dev), licencia ISC, © Lucide Contributors. Se copia el contenido de cada SVG en `js/icons.js` (sin dependencia ni CDN). Uso: `UI.icon("nombre")`.
+
+Iconos incluidos (60):
+
+- arrow-right
+- arrow-up-right
+- award
+- bell
+- bookmark
+- bookmark-check
+- bookmark-plus
+- briefcase
+- building-2
+- calendar
+- calendar-days
+- check
+- chevron-down
+- circle-alert
+- circle-check
+- clock
+- crown
+- euro
+- external-link
+- eye
+- file-text
+- filter
+- flame
+- globe
+- graduation-cap
+- handshake
+- heart
+- house
+- info
+- landmark
+- languages
+- laptop
+- lightbulb
+- link
+- log-in
+- log-out
+- mail
+- map-pin
+- menu
+- message-circle
+- message-square
+- palette
+- paperclip
+- pen-tool
+- pencil
+- plane
+- plus
+- rocket
+- search
+- send
+- share-2
+- sliders-horizontal
+- sparkles
+- star
+- trash-2
+- trophy
+- upload
+- user-round
+- users
+- x

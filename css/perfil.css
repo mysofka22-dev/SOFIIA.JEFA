@@ -1,0 +1,113 @@
+/* Página perfil (prefijo pf-) */
+.pf-main { padding: 16px; display: grid; gap: 16px; min-width: 0; }
+.pf-head { display: grid; gap: 14px; }
+.pf-head__title { font-size: var(--fs-2xl); margin: 0 0 4px; }
+.pf-head__lead { margin: 0; color: var(--text-2); }
+.pf-head__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.pf-head__actions .btn { flex: 1 1 200px; }
+.pf-grid { display: grid; gap: 20px; min-width: 0; }
+.pf-grid > * { min-width: 0; }
+.pf-tablist { position: sticky; top: 0; z-index: 5; background: var(--surface); margin-inline: -16px; padding-inline: 16px; }
+.pf-tablist .tabs__tab { flex: 1 1 0; }
+.pf-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); padding: 20px; margin-bottom: 16px; }
+.pf-card > h2 { font-size: var(--fs-lg); margin: 0 0 4px; letter-spacing: -.02em; }
+.pf-card > .pf-sub { margin: 0 0 16px; color: var(--muted); font-size: var(--fs-sm); }
+.pf-row2 { display: grid; gap: 0 14px; }
+@media (min-width: 641px) { .pf-row2 { grid-template-columns: 1fr 1fr; } }
+.pf-item { border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-soft); padding: 14px; margin-bottom: 12px; display: grid; gap: 0 12px; }
+.pf-item .field { margin-bottom: 12px; }
+.pf-item--idioma { grid-template-columns: 1fr; }
+@media (min-width: 641px) { .pf-item--idioma { grid-template-columns: minmax(0, 1fr) 190px auto; align-items: end; } .pf-item--idioma .field { margin-bottom: 0; } .pf-item--idioma { gap: 12px; } }
+.pf-item__x { justify-self: end; }
+.pf-add { margin-top: 4px; }
+.pf-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; list-style: none; padding: 0; }
+.pf-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px; background: var(--primary-soft); color: var(--primary); border-radius: 999px; font-weight: 600; font-size: var(--fs-sm); }
+.pf-tag button { width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: var(--primary); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.pf-tag button:hover { background: rgba(16,53,180,.15); }
+.pf-tag button svg { width: 14px; height: 14px; }
+.pf-addrow { display: flex; gap: 8px; }
+.pf-addrow .field__input { flex: 1; }
+.pf-switch { display: flex; align-items: center; gap: 14px; min-height: var(--tap); cursor: pointer; font-weight: 600; }
+.pf-switch input { appearance: none; -webkit-appearance: none; width: 52px; height: 30px; border-radius: 999px; background: var(--border-strong); position: relative; flex: none; margin: 0; cursor: pointer; transition: background .2s; }
+.pf-switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(20,18,58,.3); transition: transform .2s; }
+.pf-switch input:checked { background: var(--primary); }
+.pf-switch input:checked::after { transform: translateX(22px); }
+.pf-switch input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pf-cv { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 8px; font-size: var(--fs-sm); }
+.pf-save { position: sticky; bottom: 8px; z-index: 4; background: rgba(255,255,255,.97); border: 1px solid var(--border-strong); border-radius: var(--r-lg); box-shadow: var(--shadow-md); padding: 10px; margin-top: 8px; }
+.pf-save .btn { white-space: normal; }
+@media (max-width: 640px) { .pf-save .btn { width: 100%; } }
+/* Lo que recibe el foco no queda debajo de la barra de guardar */
+html { scroll-padding: 60px 0 96px; }
+
+/* Vista pública */
+.pf-pub { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--shadow-md); overflow: hidden; }
+.pf-pub__banner { height: 110px; background: var(--hero-grad); position: relative; overflow: hidden; }
+.pf-pub__banner .sparkle { color: #fff; }
+.pf-pub__top { padding: 0 20px 4px; margin-top: -48px; position: relative; }
+.pf-pub__top .avatar { --s: 96px; border: 4px solid #fff; box-shadow: var(--shadow-md); font-size: 34px; }
+.pf-pub__name { font-size: var(--fs-xl); margin: 10px 0 2px; overflow-wrap: anywhere; }
+.pf-pub__titular { margin: 0 0 10px; color: var(--text-2); overflow-wrap: anywhere; }
+.pf-pub__meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 4px; }
+.pf-pub__bar { padding: 14px 20px; }
+.pf-pub__bar .progress-h { display: flex; justify-content: space-between; font-weight: 700; font-size: var(--fs-sm); margin-bottom: 8px; }
+.pf-pub__sec { padding: 16px 20px; border-top: 1px solid var(--border); }
+.pf-pub__sec h3 { font-size: var(--fs-md); margin: 0 0 10px; }
+.pf-pub__sec ul.plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pf-pub__sec p { margin: 0; overflow-wrap: anywhere; }
+.pf-pub__vacio { color: var(--muted); font-size: var(--fs-sm); }
+.pf-disp { display: inline-flex; align-items: center; gap: 6px; color: var(--success); font-weight: 700; font-size: var(--fs-sm); }
+.pf-disp::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
+
+@media (min-width: 641px) { .pf-main { padding: 24px; } .pf-tablist { margin-inline: -24px; padding-inline: 24px; } .pf-head__actions .btn { flex: 0 0 auto; } }
+@media (min-width: 1024px) {
+  .pf-main { padding: 32px 40px; }
+  .pf-head { grid-template-columns: 1fr auto; align-items: end; }
+  .pf-tablist { display: none; }
+  .pf-grid { grid-template-columns: minmax(0, 1fr) 420px; align-items: start; gap: 28px; }
+  .pf-grid > .tabs__panel[hidden] { display: block; }
+  .pf-side > div { position: sticky; top: 92px; }
+  .pf-pub { max-height: calc(100vh - 116px); overflow: auto; }
+}
+@media (min-width: 1280px) { .pf-grid { grid-template-columns: minmax(0, 1fr) 460px; } }
+
+/* Subida de CV en español (CEO, 2026-12-20): el input nativo queda oculto y se pulsa la tarjeta */
+.pf-file__input { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+.pf-file { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1.5px dashed var(--border-strong); border-radius: var(--r-md); background: var(--surface-soft); cursor: pointer; transition: border-color .15s, background .15s; }
+.pf-file:hover { border-color: var(--primary); background: var(--surface-tint); }
+.pf-file > span:first-of-type { display: grid; flex: 1; }
+.pf-file small { color: var(--muted); font-size: var(--fs-xs); }
+.pf-file__input:focus-visible + .pf-file { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pf-file__none { color: var(--muted); font-size: var(--fs-sm); }
+@media (max-width: 480px) { .pf-file { flex-wrap: wrap; } .pf-file .btn { width: 100%; } }
+
+/* ---------- Tema azul (2026-12-22) ---------- */
+.pf-head { position: relative; isolation: isolate; overflow: hidden; background: var(--plata); border-radius: var(--r-xl); padding: 24px 20px; }
+.pf-head__title { overflow-wrap: break-word; font-size: clamp(1.6rem, 1rem + 2.4vw, 2.9rem); }
+.pf-head .destello { right: 8px; top: 4px; width: 80px; height: 48px; }
+.pf-head__actions .btn { white-space: normal; line-height: 1.2; padding-block: 6px; }
+.pf-card { background: var(--surface-soft); border-radius: var(--r-xl); border-color: transparent; }
+.pf-card > h2 { overflow-wrap: break-word; hyphens: auto; }
+.pf-card .field__input, .pf-item { background-color: #fff; }
+.pf-item { border-color: var(--border-strong); }
+.pf-pub__banner { background: var(--primary); }
+.pf-pub__ph { display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; border: 4px solid #fff; background: var(--primary-soft); color: var(--primary); }
+.pf-pub__ph .icon { width: 40px; height: 40px; }
+.avatar { }
+.pf-disp { color: #0F6B3F; }
+.pf-disp::before { background: #0F6B3F; }
+.pf-file__input:focus + .pf-file { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pf-file > span:first-of-type { min-width: 0; }
+.pf-cv { overflow-wrap: anywhere; }
+
+/* Objetivos táctiles de 44 px */
+.pf-tag { padding: 0 0 0 14px; min-height: 44px; overflow-wrap: anywhere; }
+.pf-tag button { width: 44px; height: 44px; flex: none; }
+.pf-tag button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.pf-card .chip { min-height: 44px; }
+.pf-addrow { flex-wrap: wrap; }
+.pf-addrow .field__input { min-width: 160px; }
+.pf-pub .link-arrow { min-height: 44px; }
+@media (min-width: 1024px) { .pf-head { padding: 32px; } .pf-head .destello { right: 40%; width: 110px; height: 68px; } .pf-head__actions { position: relative; } }
+/* En el menú móvil «Mi perfil» salía dos veces */
+.mobile-menu__actions { display: none; }

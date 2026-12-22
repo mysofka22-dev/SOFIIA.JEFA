@@ -1,0 +1,77 @@
+/* UniLink · tema-azul.css — colores y letra del diseño nuevo (azul cobalto y gris claro).
+   Se carga después de base.css y components.css. Solo cambia el aspecto común. */
+:root {
+  --bg: #ECEDF1; --bg-grad: none;
+  --surface-soft: #F6F7FA; --surface-tint: #EDF0F9;
+  --hero-grad: none;
+  --text: #0B1B52; --text-2: #33406E; --muted: #56618A;
+  --border: #DDE1EC; --border-strong: #C3CADF;
+  --primary: #1035B4; --primary-hover: #0A2788; --primary-soft: #E4E9F9;
+  --accent-grad: none; --focus: #4C7DFF;
+  --font: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --script: "Pinyon Script", "Great Vibes", "Segoe Script", cursive;
+  --titulos: "Unbounded", "Onest", system-ui, sans-serif;
+  --plata: #ECEDF1;
+  --r-md: 10px; --r-lg: 16px; --r-xl: 28px;
+  --shadow-sm: none;
+  --shadow-md: 0 10px 26px rgba(11,27,82,.12);
+  --shadow-lg: none;
+}
+body { background: #fff; }
+h1, h2 { font-family: var(--titulos); font-weight: 800; letter-spacing: -.045em; line-height: 1.12; color: var(--primary); }
+h1, .lamina h2 { text-transform: uppercase; }
+.shell { width: 100%; max-width: 1600px; margin: 0 auto; border-radius: 0; }
+.shell::before { display: none; }
+.btn--primary, .btn--primary:active { box-shadow: none; }
+.btn--white { box-shadow: none; }
+.brand__name { font-family: var(--titulos); color: var(--primary); }
+.brand__life { background: var(--purpurina-oro, #A86F08) 0 0/80px; -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* Las ilustraciones y el símbolo eran violetas: se llevan al azul del tema */
+.tile__ico .icon-color, .icon-color { filter: hue-rotate(-34deg) saturate(1.15); }
+.landing-nav, .topnav { background: #fff; }
+.icon-btn[aria-pressed="true"] svg { fill: rgba(16,53,180,.25); }
+.site-footer { background: #fff; margin-top: 0; }
+
+/* Adornos comunes: malla, destellos, purpurina y selector de idioma */
+.malla { position: absolute; z-index: -1; width: 720px; height: 520px; color: var(--primary); opacity: .3; pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.lamina--azul .malla { color: #fff; opacity: .28; }
+.destello { position: absolute; width: 92px; height: 56px; color: var(--primary); pointer-events: none; }
+.lamina--azul .destello { color: #fff; }
+.purpurina { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.destello { color: #D99A16; }
+.lamina--azul .destello { color: #F5C542; }
+.destello svg { animation: titilar 3.2s ease-in-out infinite; transform-origin: center; }
+@keyframes titilar { 50% { transform: scale(.82) rotate(8deg); opacity: .65; } }
+.btn--primary, .btn--white { position: relative; overflow: hidden; }
+.btn--pill::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,226,140,.6) 50%, transparent 60%); transform: translateX(-110%); }
+.btn--pill:hover::after { transform: translateX(110%); transition: transform .7s ease; }
+@media (prefers-reduced-motion: reduce) { .destello svg { animation: none; } .btn--pill::after { display: none; } }
+/* Idioma */
+.idioma { position: relative; display: inline-flex; align-items: center; gap: 6px; height: 44px; padding: 0 10px; margin-left: auto; border-radius: var(--r-md); color: var(--primary); font-weight: 700; font-size: var(--fs-sm); }
+.idioma:hover { background: var(--surface-tint); }
+.idioma:focus-within { outline: 3px solid var(--focus); }
+.idioma select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+.idioma .icon { width: 20px; height: 20px; }
+.landing-nav .idioma ~ .nav-toggle, .landing-nav .idioma ~ .landing-nav__actions { margin-left: 0; }
+.landing-nav { gap: 10px; padding-inline: 16px; }
+@media (min-width: 1024px) { .landing-nav { gap: 16px; padding-inline: 32px; } .landing-nav__links { gap: 22px; } }
+
+@media (max-width: 420px) { .landing-nav { gap: 4px; padding-inline: 12px; } .idioma { padding: 0 6px; } }
+@media (min-width: 900px) { .destello { width: 150px; height: 92px; } }
+.topnav .idioma, .panel-mobile-head .idioma { margin-left: 0; }
+.sidebar .idioma { display: none; }
+@media (min-width: 1024px) { .sidebar .idioma { display: inline-flex; margin: 0; align-self: flex-start; } }
+@media (max-width: 420px) { .topnav { gap: 4px; padding-inline: 12px; } }
+
+/* Cabecera de las páginas interiores: lámina gris con purpurina */
+.app-hero { isolation: isolate; background: #ECEDF1; border-radius: 28px; }
+.app-hero__title { font-size: clamp(1.45rem, 1rem + 2.2vw, 2.9rem); }
+.promo { background: var(--primary); isolation: isolate; }
+/* En móvil solo caben el logo, el idioma y el menú: buscar, avisos y perfil están también en el menú */
+@media (max-width: 640px) { .topnav__actions > .icon-btn:not(.nav-toggle), .topnav__actions > .topnav__avatar { display: none; } }
+@media (max-width: 385px) { .panel-mobile-head__actions > .icon-btn { display: none; } }
+.modal__close { width: 44px; height: 44px; }
+select.field__input--sm { min-height: 44px; }
+.check input[type="radio"] { border-radius: 50%; }
+#main:focus { outline: none; }
+@media (max-width: 640px) { .chips--scroll { scroll-padding-left: 16px; } }

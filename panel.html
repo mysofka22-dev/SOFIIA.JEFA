@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tu panel · oportunidadeslife</title>
+  <meta name="description" content="Tu panel de estudiante en oportunidadeslife: prácticas, trabajos freelance, comunidad y oportunidades internacionales en un solo sitio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Onest:wght@400..800&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tema-azul.css">
+  <link rel="stylesheet" href="css/panel.css">
+</head>
+<body data-layout="panel" data-section="panel">
+  <div class="shell">
+    <main id="main" class="panel-pad">
+      <!-- Barra superior: buscador, campana y avatar -->
+      <div class="panel-topbar">
+        <form class="searchbar" id="pn-search" role="search" aria-label="Buscar en oportunidadeslife">
+          <span id="pn-search-ico" class="searchbar__icon-wrap"></span>
+          <label class="visually-hidden" for="pn-q">Buscar prácticas, proyectos o empresas</label>
+          <input class="searchbar__input" id="pn-q" name="q" type="search" placeholder="Buscar prácticas, proyectos o empresas…" autocomplete="off" enterkeyhint="search">
+        </form>
+        <div class="panel-topbar__actions">
+          <div class="pn-pop">
+            <button class="icon-btn pn-bell" type="button" id="pn-bell" aria-haspopup="true" aria-expanded="false" aria-controls="pn-avisos" aria-label="Notificaciones: 3 avisos de ejemplo"></button>
+            <div class="pn-pop__panel pn-avisos" id="pn-avisos" hidden></div>
+          </div>
+          <span class="pn-sep" aria-hidden="true"></span>
+          <div class="pn-pop">
+            <button class="pn-user" type="button" id="pn-user" aria-haspopup="true" aria-expanded="false" aria-controls="pn-menu" aria-label="Menú de tu cuenta"></button>
+            <div class="pn-pop__panel pn-menu" id="pn-menu" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-grid pn-grid">
+        <div class="panel-main">
+          <!-- Banner hero con 3 diapositivas -->
+          <section class="app-hero pn-hero" id="pn-hero" aria-roledescription="carrusel" aria-label="Novedades de oportunidadeslife">
+            <div class="pn-hero__slides" id="pn-slides" aria-live="off"></div>
+            <div class="app-hero__art pn-hero__art" aria-hidden="true">
+              <span class="pn-ring"></span>
+              <img src="img/ilustraciones/panel-birrete.png" alt="" width="820" height="416" fetchpriority="high">
+              <span id="pn-sp1"></span><span id="pn-sp2"></span><span id="pn-sp3"></span>
+            </div>
+            <div class="pn-dots" id="pn-dots" role="group" aria-label="Elegir diapositiva"></div>
+          </section>
+
+          <!-- ¿Qué quieres hacer hoy? -->
+          <section class="pn-block pn-hoy" aria-labelledby="pn-t-hoy" data-brillo="azul">
+            <div class="pn-block__head">
+              <h2 id="pn-t-hoy">¿Qué quieres hacer hoy?</h2>
+              <a class="link-arrow" href="practicas.html" id="pn-ver-todas">Ver todas las opciones</a>
+            </div>
+            <ul class="pn-tiles" id="pn-tiles"></ul>
+          </section>
+
+          <!-- Fila inferior -->
+          <div class="pn-bottom">
+            <section class="pn-block pn-next" aria-labelledby="pn-t-next">
+              <div class="pn-block__head">
+                <h2 id="pn-t-next"><span id="pn-ico-cal"></span>Tus próximas oportunidades</h2>
+                <a class="link-arrow" href="internacional.html" id="pn-ver-cal">Ver más plazos</a>
+              </div>
+              <div class="pn-next__body" id="pn-next"></div>
+            </section>
+            <section class="pn-block pn-comm" aria-labelledby="pn-t-comm">
+              <div class="pn-block__head">
+                <h2 id="pn-t-comm"><span id="pn-ico-users"></span>Comunidad oportunidadeslife</h2>
+              </div>
+              <div id="pn-comm"></div>
+            </section>
+          </div>
+        </div>
+
+        <div class="panel-side">
+          <section class="panel-card pn-profile" id="pn-profile" aria-labelledby="pn-t-perfil"></section>
+          <section class="panel-card pn-feat" aria-labelledby="pn-t-feat">
+            <div class="panel-card__head">
+              <h2 id="pn-t-feat"><span id="pn-ico-flame"></span>Oportunidades destacadas</h2>
+              <a class="link-arrow" href="practicas.html" id="pn-ver-feat">Ver todas</a>
+            </div>
+            <ul class="pn-feat__list" id="pn-feat"></ul>
+          </section>
+          <section class="promo pn-promo" id="pn-promo" aria-labelledby="pn-t-promo"></section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="img/fotos.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/iconos-color.js" defer></script>
+  <script src="js/logos-empresas.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/textos/practicas.js" defer></script>
+  <script src="js/textos/freelance.js" defer></script>
+  <script src="js/textos/socios.js" defer></script>
+  <script src="js/textos/internacional.js" defer></script>
+  <script src="js/textos/perfil.js" defer></script>
+  <script src="js/textos/panel.js" defer></script>
+  <script src="js/pie.js" defer></script>
+  <script src="js/idiomas.js" defer></script>
+  <script src="js/panel.js" defer></script>
+  <script src="js/brillo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+/* Portada UniLink (index.html) */
+.home-hero { padding-top: 28px; }
+.home-hero .hero__title { letter-spacing: -.035em; }
+.home-hero__art { width: min(100%, 520px); }
+.home-hero__art img { position: relative; z-index: 1; max-height: 300px; }
+.home-ring { position: absolute; border: 1.5px solid rgba(255,255,255,.85); border-radius: 50%; pointer-events: none; box-shadow: 0 0 0 1px rgba(76,125,255,.12); }
+.home-ring--a { inset: 8% -2% 6% -2%; transform: rotate(-14deg) scaleY(.5); }
+.home-ring--b { inset: 22% 6% 14% 6%; transform: rotate(10deg) scaleY(.42); opacity: .7; }
+.home-hero__art .sparkle { z-index: 2; }
+@media (min-width: 900px) {
+  .home-hero { padding: 40px 56px 36px; }
+  .home-hero__art img { max-height: 440px; }
+  .home-hero .hero__text { padding-bottom: 8px; }
+}
+@media (max-width: 640px) {
+  .home-hero { padding: 20px 20px 24px; }
+  .home-hero .hero__title { font-size: 44px; }
+  .home-hero__art { margin-top: 4px; }
+  .home-hero__art img { max-height: 260px; }
+}
+
+/* Mosaicos */
+.home-tiles { padding: 8px 20px 12px; }
+.tiles--home { max-width: 880px; margin-inline: auto; gap: 14px; }
+.tiles--home .tile { min-height: 124px; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 16px 12px; background: rgba(255,255,255,.7); }
+.tiles--home .tile .icon-box { width: 44px; height: 44px; border-radius: 50%; }
+.tiles--home .tile__title { font-size: var(--fs-sm); }
+@media (min-width: 900px) { .home-tiles { padding: 8px 56px 16px; } .tiles--home { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+@media (max-width: 640px) { .home-tiles { padding: 8px 16px 8px; } .tiles--home .tile { min-height: 116px; } }
+
+/* Tu futuro empieza aquí */
+.home-future { padding-top: 40px; }
+.home-future .feature-split__text h2 { font-size: clamp(1.7rem, 1.3rem + 1.6vw, 2.3rem); margin-bottom: 12px; }
+.home-future .feature-split__text p { margin-bottom: 22px; }
+@media (min-width: 900px) { .home-future { padding: 56px 56px 0; } .home-future .blob-photo { justify-self: end; width: 100%; } }
+@media (max-width: 640px) { .home-future .btn { width: 100%; } .home-future .feature-split__text { padding-bottom: 8px; } }
+
+/* Bloques */
+.home-block { padding: 48px 20px 0; }
+.home-block--last { padding-bottom: 28px; }
+.home-block__head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+.home-block__head h2 { font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem); margin: 0; }
+.home-block__head .link-arrow { white-space: nowrap; }
+@media (min-width: 900px) { .home-block { padding: 64px 56px 0; } .home-block--last { padding-bottom: 48px; } }
+@media (max-width: 640px) { .home-block { padding: 36px 16px 0; } .home-block--last { padding-bottom: 20px; } }
+.home-block .list { gap: 14px; }
+.home-block .job-row__link { cursor: pointer; }
+
+/* Anuncios de socios */
+.socio-card { gap: 10px; padding: 18px; }
+.socio-card .tag { align-self: flex-start; }
+.socio-card__title { font-size: var(--fs-md); font-weight: 700; letter-spacing: -.01em; line-height: 1.35; margin: 0; }
+.socio-card__text { margin: 0; font-size: var(--fs-sm); color: var(--text-2); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.socio-card__meta { margin: 0; font-size: var(--fs-xs); color: var(--muted); }
+.socio-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 10px; }
+
+/* Internacional */
+.int-card { padding: 0; overflow: hidden; gap: 0; }
+.int-card__img { aspect-ratio: 16/10; overflow: hidden; background: var(--surface-tint); }
+.int-card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.int-card:hover .int-card__img img { transform: scale(1.04); }
+.int-card__body { display: grid; gap: 8px; padding: 16px 18px 18px; }
+.int-card__body .tag { justify-self: start; }
+.int-card__title { font-size: var(--fs-md); font-weight: 700; letter-spacing: -.01em; line-height: 1.35; margin: 0; }
+.int-card__meta { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
+.int-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 4px; font-size: var(--fs-xs); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .int-card:hover .int-card__img img { transform: none; } }
+
+/* Empresas y universidades */
+.home-b2b { display: grid; gap: 24px; background: var(--hero-grad); border-radius: var(--r-xl); overflow: hidden; }
+.home-b2b__text { padding: 28px 22px 4px; }
+.home-b2b__text h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); margin-bottom: 12px; }
+.home-b2b__text p { color: var(--text-2); max-width: 46ch; }
+.home-b2b__text .list-check { margin: 18px 0 24px; font-size: var(--fs-sm); color: var(--text-2); }
+.home-b2b__photo img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+@media (min-width: 900px) {
+  .home-b2b { grid-template-columns: 1.05fr 1fr; gap: 0; align-items: stretch; }
+  .home-b2b__text { padding: 48px; }
+  .home-b2b__photo img { height: 100%; aspect-ratio: auto; border-radius: 80px 0 0 80px; }
+}
+@media (max-width: 640px) { .home-b2b__text .btn { width: 100%; } .home-b2b__photo img { border-radius: 40px 40px 0 0; } .promo--wide .btn { width: 100%; } }
+.promo--wide .btn--pill { height: 48px; }
+.promo--wide { padding-block: 36px; }
+@media (max-width: 640px) { .promo--wide { grid-template-columns: 1fr; } .promo--wide .promo__art { display: none; } }
+
+/* Cabecera continua: nav + hero + mosaicos sobre el mismo degradado lavanda */
+.home-top { background: var(--hero-grad); border-radius: 0 0 var(--r-xl) var(--r-xl); padding-bottom: 28px; }
+.home-top .hero { background: transparent; border-radius: 0; }
+.landing-nav { background: #F6F4FF; border-radius: var(--r-xl) var(--r-xl) 0 0; }
+.home-hero__art img { -webkit-mask-image: radial-gradient(ellipse 48% 50% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 48% 50% at 50% 50%, #000 55%, transparent 100%); }
+.tiles--home { max-width: 960px; }
+.tiles--home .tile { min-height: 132px; background: rgba(255,255,255,.78); border-color: rgba(255,255,255,.9); }
+.home-future { padding-top: 24px; }
+@media (max-width: 640px) { .home-top { border-radius: 0; padding-bottom: 20px; } .landing-nav { border-radius: 0; } }
+
+/* Pulido B */
+.home-hero .hero__title .dot { margin-left: -.07em; letter-spacing: 0; }
+.tiles--home .tile { min-height: 168px; gap: 14px; padding: 20px 14px; }
+.tiles--home .tile__ico { width: 72px; height: 72px; }
+.tiles--home .tile__title { max-width: 17ch; text-wrap: balance; line-height: 1.3; }
+@media (max-width: 640px) { .tiles--home .tile { min-height: 150px; padding: 16px 8px; } .tiles--home .tile__ico { width: 64px; height: 64px; } .tiles--home .tile__ico .icon-color { width: 48px; height: 48px; } .tiles--home .tile__title { max-width: 14ch; } }
+
+/* Mancha orgánica completa */
+.home-future .blob-photo { align-self: center; max-width: 520px; padding: 0 0 4% 0; }
+.home-future .blob-photo::before { inset: 6% -2% 0 8%; border-radius: 52% 48% 55% 45% / 48% 56% 44% 52%; transform: rotate(-4deg); }
+.home-future .blob-photo img { aspect-ratio: 1/.92; border-radius: 57% 43% 48% 52% / 50% 46% 54% 50%; }
+@media (max-width: 640px) { .home-future .blob-photo { margin-inline: auto; width: 92%; } }
+
+.home-block .list { grid-template-columns: 1fr; }
+@media (min-width: 900px) { .home-block .list { grid-template-columns: 1fr 1fr; } }
+.int-card { height: 100%; }
+.home-b2b__photo img { object-position: center 40%; }
+
+/* Banda perfil */
+.promo__rocket { position: relative; display: grid; place-items: center; width: 200px; height: 200px; margin: -20px 0; align-self: center; }
+.promo__rocket .promo__halo { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.38) 0%, rgba(255,255,255,.14) 55%, transparent 72%); }
+.promo__rocket .icon-color { position: relative; filter: hue-rotate(-34deg) saturate(1.15) drop-shadow(0 10px 14px rgba(20,18,58,.3)); }
+.promo__rocket .sparkle { position: absolute; color: #fff; }
+.promo--wide .promo__art.promo__rocket { width: 200px; }
+@media (min-width: 900px) { .promo--wide .promo__art.promo__rocket { width: 260px; height: 220px; margin-right: 24px; } .promo__rocket .icon-color { width: 160px; height: 160px; } }
+
+@media (min-width: 900px) {
+  .home-b2b { min-height: 380px; }
+  .home-b2b__photo { position: relative; }
+  .home-b2b__photo img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+}

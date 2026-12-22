@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Freelance · oportunidadeslife</title>
+  <meta name="description" content="Mercado de servicios freelance de oportunidadeslife: ofrece tus habilidades o encuentra talento entre estudiantes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Onest:wght@400..800&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tema-azul.css">
+  <link rel="stylesheet" href="css/freelance.css">
+</head>
+<body data-layout="app" data-section="freelance">
+  <div class="shell">
+    <main id="main">
+      <section class="app-hero app-hero--flat fl-hero" aria-labelledby="fl-titulo">
+        <div class="app-hero__text">
+          <h1 class="app-hero__title" id="fl-titulo">Mercado de servicios freelance</h1>
+          <p class="app-hero__lead">Ofrece tus habilidades o encuentra talento entre estudiantes.</p>
+          <button class="btn btn--primary" type="button" id="fl-publicar">Publicar un proyecto <span data-i="arrow-right"></span></button>
+        </div>
+        <div class="fl-art">
+          <img src="img/fotos/freelance-1.jpg" alt="Tableta con un boceto de letra, lápiz óptico y auriculares sobre una mesa de madera" width="1200" height="1800">
+          <span class="destello" aria-hidden="true"></span>
+        </div>
+      </section>
+
+      <section class="fl-list" aria-labelledby="fl-destacados">
+        <div class="fl-tools">
+          <div class="chips--scroll" id="fl-chips" aria-label="Categorías"></div>
+          <div class="fl-tools__row">
+            <div class="searchbar fl-search">
+              <span class="searchbar__icon" data-i="search"></span>
+              <input class="searchbar__input" id="fl-buscar" type="search" placeholder="Buscar servicios, p. ej. logotipo" aria-label="Buscar servicios" autocomplete="off">
+            </div>
+            <label class="visually-hidden" for="fl-orden">Ordenar por</label>
+            <select class="field__input field__input--sm" id="fl-orden">
+              <option value="recientes">Más recientes</option>
+              <option value="precio-asc">Precio: de menor a mayor</option>
+              <option value="precio-desc">Precio: de mayor a menor</option>
+              <option value="valoracion">Mejor valorados</option>
+            </select>
+          </div>
+        </div>
+        <div class="fl-head">
+          <h2 id="fl-destacados">Proyectos destacados</h2>
+          <a class="link-arrow" href="#fl-rejilla" id="fl-vertodos">Ver todos <span data-i="arrow-right"></span></a>
+        </div>
+        <p class="result-count" id="fl-count" role="status"></p>
+        <ul class="cards cards--3" id="fl-rejilla"></ul>
+      </section>
+    </main>
+  </div>
+  <script src="js/config.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="img/fotos.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/iconos-color.js" defer></script>
+  <script src="js/logos-empresas.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/textos/freelance.js" defer></script>
+  <script src="js/pie.js" defer></script>
+  <script src="js/idiomas.js" defer></script>
+  <script src="js/freelance.js" defer></script>
+  <script src="js/brillo.js" defer></script>
+</body>
+</html>

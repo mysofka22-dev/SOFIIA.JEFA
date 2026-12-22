@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Empresas · oportunidadeslife</title>
+  <meta name="description" content="Publica prácticas y encargos para estudiantes de toda Europa.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Onest:wght@400..800&family=Unbounded:wght@400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tema-azul.css">
+  <link rel="stylesheet" href="css/empresas.css">
+</head>
+<body data-layout="landing" data-section="empresas">
+  <div class="shell">
+    <main id="main">
+      <section class="hero em-hero" aria-labelledby="em-titulo" data-brillo>
+        <div class="hero__text">
+          <h1 class="em-hero__title" id="em-titulo">Encuentra talento joven para tu equipo</h1>
+          <p class="hero__lead">Publica prácticas y encargos para estudiantes de toda Europa.</p>
+          <div class="em-hero__btns">
+            <a class="btn btn--primary btn--pill" href="#publicar">Publicar una oferta <span data-i="arrow-right"></span></a>
+            <a class="btn btn--ghost btn--pill" href="#universidades">Soy una universidad</a>
+          </div>
+        </div>
+        <div class="em-hero__art" id="em-hero-art"></div>
+        <span class="destello em-destello" aria-hidden="true"></span>
+      </section>
+
+      <section class="em-sec em-sec--azul" aria-labelledby="em-vent" data-brillo="azul">
+        <h2 class="em-h2" id="em-vent">Por qué publicar en oportunidadeslife</h2>
+        <ul class="em-tiles" id="em-ventajas"></ul>
+      </section>
+
+      <section class="em-sec em-sec--tint" aria-labelledby="em-como">
+        <h2 class="em-h2" id="em-como">Cómo funciona</h2>
+        <ol class="steps">
+          <li class="steps__item"><span class="steps__title">Publica tu oferta</span><p>Cuenta qué necesitas, durante cuánto tiempo y si hay ayuda económica. Son un par de minutos.</p></li>
+          <li class="steps__item"><span class="steps__title">Recibe solicitudes</span><p>Los estudiantes interesados te escriben con su perfil y su mensaje.</p></li>
+          <li class="steps__item"><span class="steps__title">Elige y empieza</span><p>Habla con quien mejor encaje y acordad el inicio.</p></li>
+        </ol>
+      </section>
+
+      <section class="em-sec" id="publicar" aria-labelledby="em-pub">
+        <div class="em-pub">
+          <div class="em-pub__intro">
+            <h2 class="em-h2" id="em-pub">Publicar una oferta de prácticas</h2>
+            <p>Rellena los datos principales. Tu oferta aparecerá junto a las demás en la página de Prácticas, en este navegador.</p>
+            <ul class="checklist"><li>Sin registro en la demo</li><li>Se guarda en tu navegador</li><li>Puedes publicar todas las que quieras</li></ul>
+          </div>
+          <div class="em-pub__form card">
+            <div class="em-ok" id="em-ok" hidden role="status"></div>
+            <form id="em-form" novalidate></form>
+          </div>
+        </div>
+      </section>
+
+      <section class="em-sec em-sec--tint" id="planes" aria-labelledby="em-planes">
+        <h2 class="em-h2" id="em-planes">Planes</h2>
+        <p class="em-lead">Todavía estamos definiendo los precios. Esto es lo que incluirá cada plan.</p>
+        <div class="em-plans" id="em-plans"></div>
+      </section>
+
+      <section class="em-sec" id="universidades" aria-labelledby="em-uni">
+        <div class="em-uni">
+          <div class="em-uni__photo" id="em-uni-foto"></div>
+          <div class="em-uni__body">
+            <h2 class="em-h2" id="em-uni">Para universidades</h2>
+            <p>Si eres un servicio de empleo o de relaciones internacionales, hablemos de cómo dar a tu alumnado un lugar donde encontrar prácticas y movilidad.</p>
+            <form class="card" id="em-contacto" novalidate>
+              <h3 style="margin:0">Hablemos</h3>
+              <div class="field"><label class="field__label" for="ct-nombre">Nombre<span class="field__req" aria-hidden="true"> *</span></label><input class="field__input" id="ct-nombre" name="nombre" required autocomplete="name" data-error="Escribe tu nombre."></div>
+              <div class="field"><label class="field__label" for="ct-uni">Universidad<span class="field__req" aria-hidden="true"> *</span></label><input class="field__input" id="ct-uni" name="universidad" required data-error="Indica tu universidad."></div>
+              <div class="field"><label class="field__label" for="ct-email">Correo electrónico<span class="field__req" aria-hidden="true"> *</span></label><input class="field__input" id="ct-email" name="email" type="email" required autocomplete="email" data-error="Escribe un correo válido, como nombre@ejemplo.com."></div>
+              <div class="field"><label class="field__label" for="ct-msg">Mensaje<span class="field__req" aria-hidden="true"> *</span></label><textarea class="field__input" id="ct-msg" name="mensaje" required minlength="10" data-error="Cuéntanos algo, aunque sea breve (10 caracteres como mínimo)."></textarea></div>
+              <div class="form-actions"><button class="btn btn--primary" type="submit">Enviar mensaje</button></div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="em-sec">
+        <div class="promo promo--wide" data-brillo="azul">
+          <div>
+            <svg class="promo__crown" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true" id="em-crown"></svg>
+            <h2>Publica tu primera oferta hoy</h2>
+            <p>Llega a estudiantes que buscan su primera experiencia.</p>
+            <a class="btn btn--white btn--pill" href="#publicar">Publicar una oferta <span data-i="arrow-right"></span></a>
+          </div>
+          <span class="destello em-destello" aria-hidden="true"></span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/europa.js" defer></script>
+  <script src="img/fotos.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/icons.js" defer></script>
+  <script src="js/iconos-color.js" defer></script>
+  <script src="js/logos-empresas.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/textos/empresas.js" defer></script>
+  <script src="js/pie.js" defer></script>
+  <script src="js/idiomas.js" defer></script>
+  <script src="js/empresas.js" defer></script>
+  <script src="js/brillo.js" defer></script>
+</body>
+</html>
