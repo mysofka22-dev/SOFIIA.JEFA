@@ -58,12 +58,59 @@
       if (quieto.matches || estela.length > 50) return; const b = l.getBoundingClientRect();
       estela.push(Object.assign(nueva(), { x: e.clientX - b.left + (Math.random() - .5) * 26, y: e.clientY - b.top + (Math.random() - .5) * 26, r: Math.random() < .4 ? 4 + Math.random() * 5 : 1.6, t: performance.now() / 1000 }));
     }, { passive: true });
-    // Con el dedo: al tocar o arrastrar salta un puñado de destellos
-    const dedo = (e) => {
-      if (quieto.matches || estela.length > 60) return; const b = l.getBoundingClientRect(), d = e.touches[0];
-      for (let i = 0; i < 4; i++) estela.push(Object.assign(nueva(), { x: d.clientX - b.left + (Math.random() - .5) * 70, y: d.clientY - b.top + (Math.random() - .5) * 70, r: 4 + Math.random() * 6, t: performance.now() / 1000 }));
-    };
-    l.addEventListener("touchstart", dedo, { passive: true });
-    l.addEventListener("touchmove", dedo, { passive: true });
   });
+
+  // ---------- Rastro del dedo (móvil y tableta): como el del ratón, pero por encima de todo y en cualquier parte ----------
+  (function () {
+    let c, x, chispas = [], id = 0, punto0 = null, mantener = 0;
+    const colores = ["#f5c542", "#f5c542", "#ffffff", "#5f86ff"];
+    function estrella(q, a) {
+      const r = q.r * (.4 + a * .6), k = r * .13;
+      x.globalAlpha = a; x.fillStyle = q.c; x.shadowColor = q.c === "#ffffff" ? "#d99a16" : q.c; x.shadowBlur = 8;
+      x.beginPath(); x.moveTo(q.x, q.y - r); x.quadraticCurveTo(q.x + k, q.y - k, q.x + r, q.y); x.quadraticCurveTo(q.x + k, q.y + k, q.x, q.y + r); x.quadraticCurveTo(q.x - k, q.y + k, q.x - r, q.y); x.quadraticCurveTo(q.x - k, q.y - k, q.x, q.y - r); x.fill();
+    }
+    function bucle(ms) {
+      const t = ms / 1000;
+      x.clearRect(0, 0, innerWidth, innerHeight);
+      chispas = chispas.filter((q) => t - q.t < q.vida);
+      chispas.forEach((q) => { q.x += q.vx; q.y += q.vy; q.vy += .05; estrella(q, Math.max(0, Math.min(1, 1 - (t - q.t) / q.vida))); });
+      id = chispas.length ? requestAnimationFrame(bucle) : 0;
+    }
+    function medir() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = innerWidth * dpr; c.height = innerHeight * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    function soltar() { clearInterval(mantener); mantener = 0; punto0 = null; }
+    // Pulsar: estallido. Dejar el dedo puesto: siguen saliendo. Deslizar: rastro.
+    function tocar(e) {
+      if (quieto.matches) return;
+      const d = e.touches[0];
+      punto0 = { x: d.clientX, y: d.clientY };
+      if (e.type === "touchstart") {
+        soltar(); punto0 = { x: d.clientX, y: d.clientY };
+        // También en lo tocado: si se quita de la página con el dedo puesto, el aviso de soltar ya no llega a document
+        ["touchend", "touchcancel"].forEach((n) => e.target.addEventListener(n, soltar, { passive: true, once: true }));
+        lanzar(26, 2.6);
+        mantener = setInterval(() => { if (punto0) lanzar(5, 1.4); }, 110);
+      } else lanzar(6, 1.1);
+    }
+    function lanzar(cuantas, fuerza) {
+      if (!c) {
+        c = document.createElement("canvas"); x = c.getContext("2d"); c.className = "rastro-dedo"; c.setAttribute("aria-hidden", "true");
+        c.style.cssText = "position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:9999";
+        document.body.appendChild(c); medir(); window.addEventListener("resize", medir);
+      }
+      const t = performance.now() / 1000;
+      for (let i = 0; i < cuantas; i++) {
+        const ang = Math.random() * 6.283, lejos = 14 + Math.random() * 44; // salen alrededor del dedo para que no las tape
+        chispas.push({ x: punto0.x + Math.cos(ang) * lejos, y: punto0.y + Math.sin(ang) * lejos - 18, vx: Math.cos(ang) * fuerza, vy: Math.sin(ang) * fuerza - .9, r: Math.random() < .35 ? 11 + Math.random() * 8 : 4 + Math.random() * 5, c: colores[Math.floor(Math.random() * 4)], t, vida: .7 + Math.random() * .7 });
+      }
+      if (chispas.length > 140) chispas.splice(0, chispas.length - 140);
+      if (!id) id = requestAnimationFrame(bucle);
+    }
+    document.addEventListener("touchstart", tocar, { passive: true });
+    document.addEventListener("touchmove", tocar, { passive: true });
+    document.addEventListener("touchend", soltar, { passive: true });
+    document.addEventListener("touchcancel", soltar, { passive: true });
+  })();
 })();
