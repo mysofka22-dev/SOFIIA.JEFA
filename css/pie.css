@@ -66,3 +66,12 @@
 }
 .pie-extra .pie-lamina, .pie-extra .pie-preguntas { padding-block: 24px; }
 @media (min-width: 900px) { .pie-extra .pie-lamina, .pie-extra .pie-preguntas { padding-block: 32px; } }
+
+/* Móvil: brillo en los botones (no hay ratón que lo provoque), barra inferior y buscador */
+@media (max-width: 640px) {
+  .btn--primary, .btn--white { position: relative; overflow: hidden; }
+  .btn--primary::after, .btn--white::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 40%, rgba(255,214,90,.65) 50%, transparent 60%); transform: translateX(-110%); animation: destello-boton 3.6s ease-in-out infinite; }
+  .searchbar__input::placeholder { font-size: 13px; }
+}
+@keyframes destello-boton { 0%, 60% { transform: translateX(-110%); } 90%, 100% { transform: translateX(110%); } }
+@media (prefers-reduced-motion: reduce) { .btn--primary::after, .btn--white::after { animation: none !important; display: none; } }

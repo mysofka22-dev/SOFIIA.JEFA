@@ -54,6 +54,10 @@ Condiciones de uso|Terms of use|Nutzungsbedingungen|Conditions d’utilisation|�
 Información legal|Legal information|Rechtliches|Informations légales|Юридична інформація|Юридическая информация
 `);
 
+  // Para que al añadirla a la pantalla de inicio del móvil se abra como una aplicación
+  [...(location.protocol === "file:" ? [] : [["link", { rel: "manifest", href: "app.webmanifest" }]]), ["link", { rel: "apple-touch-icon", href: "img/marca/app-512.png" }],
+    ["meta", { name: "theme-color", content: "#1035B4" }]].forEach((x) => { const e = document.createElement(x[0]); Object.assign(e, x[1]); document.head.appendChild(e); });
+
   function montar() {
     const footer = document.querySelector(".site-footer");
     if (!footer || document.querySelector(".pie-extra")) return;

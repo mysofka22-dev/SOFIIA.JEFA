@@ -21,6 +21,7 @@
   });
 
   const quieto = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const movil = window.matchMedia("(max-width: 640px)"); // en pantalla pequeña: más destellos, más grandes y más vivos
   function textura(fondo, motas) {
     const c = document.createElement("canvas"); c.width = c.height = 160; const x = c.getContext("2d");
     x.fillStyle = fondo; x.fillRect(0, 0, 160, 160);
@@ -36,7 +37,7 @@
     const c = document.createElement("canvas"), x = c.getContext("2d"); c.className = "purpurina"; c.setAttribute("aria-hidden", "true"); l.prepend(c);
     let w = 0, h = 0, p = [], estela = [], id = 0, antes = 0, visible = false;
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const nueva = () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() < .2 ? 5 + Math.random() * 7 : .8 + Math.random() * 1.7, f: Math.random() * 6.3, v: .8 + Math.random() * 1.8, c: colores[Math.floor(Math.random() * 3)] });
+    const nueva = () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() < (movil.matches ? .3 : .2) ? (movil.matches ? 6 : 5) + Math.random() * 7 : (movil.matches ? 1.2 : .8) + Math.random() * 1.7, f: Math.random() * 6.3, v: .8 + Math.random() * 1.8, c: colores[Math.floor(Math.random() * 3)] });
     function punto(q, a) {
       x.globalAlpha = a; x.fillStyle = q.c;
       if (q.r > 3) { const r = q.r * (.6 + a * .4), k = r * .12; x.beginPath(); x.moveTo(q.x, q.y - r); x.quadraticCurveTo(q.x + k, q.y - k, q.x + r, q.y); x.quadraticCurveTo(q.x + k, q.y + k, q.x, q.y + r); x.quadraticCurveTo(q.x - k, q.y + k, q.x - r, q.y); x.quadraticCurveTo(q.x - k, q.y - k, q.x, q.y - r); x.fill(); }
@@ -44,18 +45,25 @@
     }
     function pintar(t) {
       x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, w, h);
-      p.forEach((q) => punto(q, .12 + .78 * Math.pow(.5 + .5 * Math.sin(t * q.v + q.f), 3)));
+      p.forEach((q) => punto(q, (movil.matches ? .3 : .12) + (movil.matches ? .7 : .78) * Math.pow(.5 + .5 * Math.sin(t * q.v * (movil.matches ? 1.5 : 1) + q.f), 3)));
       estela = estela.filter((q) => t - q.t < .9);
       estela.forEach((q) => { q.y += .5; punto(q, 1 - (t - q.t) / .9); });
     }
     const bucle = (ms) => { id = requestAnimationFrame(bucle); if (ms - antes < 33) return; antes = ms; pintar(ms / 1000); };
     const revisar = () => { cancelAnimationFrame(id); if (visible && !document.hidden && !quieto.matches) id = requestAnimationFrame(bucle); else if (w) pintar(1); };
-    new ResizeObserver(() => { if (w === l.clientWidth && h === l.clientHeight) return; w = l.clientWidth; h = l.clientHeight; c.width = w * dpr; c.height = h * dpr; p = Array.from({ length: Math.min(340, Math.round(w * h / 2500)) }, nueva); pintar(1); }).observe(l);
+    new ResizeObserver(() => { if (w === l.clientWidth && h === l.clientHeight) return; w = l.clientWidth; h = l.clientHeight; c.width = w * dpr; c.height = h * dpr; p = Array.from({ length: Math.min(movil.matches ? 520 : 340, Math.round(w * h / (movil.matches ? 1200 : 2500))) }, nueva); pintar(1); }).observe(l);
     new IntersectionObserver((e) => { visible = e[e.length - 1].isIntersecting; revisar(); }).observe(l);
     document.addEventListener("visibilitychange", revisar); quieto.addEventListener("change", revisar);
     l.addEventListener("pointermove", (e) => {
       if (quieto.matches || estela.length > 50) return; const b = l.getBoundingClientRect();
       estela.push(Object.assign(nueva(), { x: e.clientX - b.left + (Math.random() - .5) * 26, y: e.clientY - b.top + (Math.random() - .5) * 26, r: Math.random() < .4 ? 4 + Math.random() * 5 : 1.6, t: performance.now() / 1000 }));
     }, { passive: true });
+    // Con el dedo: al tocar o arrastrar salta un puñado de destellos
+    const dedo = (e) => {
+      if (quieto.matches || estela.length > 60) return; const b = l.getBoundingClientRect(), d = e.touches[0];
+      for (let i = 0; i < 4; i++) estela.push(Object.assign(nueva(), { x: d.clientX - b.left + (Math.random() - .5) * 70, y: d.clientY - b.top + (Math.random() - .5) * 70, r: 4 + Math.random() * 6, t: performance.now() / 1000 }));
+    };
+    l.addEventListener("touchstart", dedo, { passive: true });
+    l.addEventListener("touchmove", dedo, { passive: true });
   });
 })();

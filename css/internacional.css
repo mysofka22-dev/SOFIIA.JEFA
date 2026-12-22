@@ -35,3 +35,5 @@
 .in-toolbar select, .in-toolbar .chip, .in-body .chip { min-height: 44px; }
 .in-card__title, .app-hero__title { overflow-wrap: anywhere; hyphens: auto; }
 @media (min-width: 900px) { .in-destello { display: block; right: 8px; bottom: 2px; width: 96px; height: 58px; } }
+/* «Internacionales» no cabía entera a 360 px y se partía */
+@media (max-width: 380px) { [data-section="internacional"] .app-hero__title { font-size: 1.3rem; } }
